@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FCE Listening Part 2 Guide</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+            color: #2d3748;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4, #feca57);
+        }
+
+        .main-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 0;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #4ecdc4;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2d3748;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .overview-icon { background: #ff6b6b; }
+        .strategy-icon { background: #4ecdc4; }
+        .example-icon { background: #45b7d1; }
+        .mistake-icon { background: #feca57; }
+
+        .overview-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .overview-list li {
+            background: #f7fafc;
+            margin: 8px 0;
+            padding: 12px 15px;
+            border-radius: 8px;
+            border-left: 3px solid #ff6b6b;
+            font-weight: 500;
+        }
+
+        .strategy-section {
+            margin-bottom: 20px;
+        }
+
+        .strategy-header {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .strategy-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .strategy-list li {
+            background: #f0fff4;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #4ecdc4;
+            position: relative;
+        }
+
+        .strategy-number {
+            background: #4ecdc4;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .example-box {
+            background: #e6f3ff;
+            border: 2px dashed #45b7d1;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+
+        .example-label {
+            background: #45b7d1;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .question-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .question-type {
+            background: #f8f9ff;
+            border: 2px solid #45b7d1;
+            border-radius: 10px;
+            padding: 15px;
+        }
+
+        .question-type h4 {
+            color: #45b7d1;
+            margin: 0 0 10px 0;
+            font-size: 1.1rem;
+        }
+
+        .mistake-item {
+            background: #fff5f5;
+            border-left: 4px solid #feca57;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+        }
+
+        .mistake-item .wrong {
+            color: #e53e3e;
+            font-weight: bold;
+        }
+
+        .mistake-item .right {
+            color: #38a169;
+            font-weight: bold;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .tip-box {
+            background: linear-gradient(135deg, #96ceb4, #85c1a3);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .practice-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border-left: 5px solid #96ceb4;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <div class="container">
+   <header class="header">
+    <h1 class="main-title" id="main-title">B2 First (FCE) Listening Part 2: Strategy &amp; Tips Guide</h1>
+    <p class="subtitle" id="subtitle">Master sentence completion tasks with expert strategies and practical tips</p>
+   </header>
+   <div class="content-grid">
+    <div class="card">
+     <h2 class="card-title"><span class="icon overview-icon">📋</span> <span id="overview-title">Overview</span></h2>
+     <ul class="overview-list">
+      <li><strong>Format:</strong> Sentence completion task with 10 questions</li>
+      <li><strong>Audio:</strong> One monologue (approximately 3 minutes)</li>
+      <li><strong>Task:</strong> Complete sentences with 1-3 words from the recording</li>
+      <li><strong>Marks:</strong> 10 points (1 per question)</li>
+     </ul>
+    </div>
+    <div class="card">
+     <h2 class="card-title"><span class="icon strategy-icon">🎯</span> <span id="strategies-title">Key Strategies</span></h2>
+     <div class="strategy-section">
+      <div class="strategy-header">
+       Before Listening
+      </div>
+      <ul class="strategy-list">
+       <li><span class="strategy-number">1</span> <strong>Read the Instructions Carefully</strong><br>
+         Note the word limit (usually 1-3 words) and understand the context from the introduction</li>
+       <li><span class="strategy-number">2</span> <strong>Use Preparation Time Wisely</strong><br>
+         Read through ALL 10 sentences quickly, underline key words, and predict what type of word you need</li>
+      </ul>
+     </div>
+     <div class="strategy-section">
+      <div class="strategy-header">
+       During Listening
+      </div>
+      <ul class="strategy-list">
+       <li><span class="strategy-number">3</span> <strong>Follow the Order</strong><br>
+         Questions follow the order of the recording. If you miss an answer, move on quickly!</li>
+       <li><span class="strategy-number">4</span> <strong>Listen for Paraphrasing</strong><br>
+         The recording uses different words than the question paper</li>
+       <li><span class="strategy-number">5</span> <strong>Write Exactly What You Hear</strong><br>
+         Use the EXACT words from the recording with correct spelling</li>
+      </ul>
+     </div>
+    </div>
+   </div>
+   <div class="content-grid">
+    <div class="card">
+     <h2 class="card-title"><span class="icon example-icon">💡</span> <span id="examples-title">Question Types &amp; Examples</span></h2>
+     <div class="question-types">
+      <div class="question-type">
+       <h4>🔢 Numbers &amp; Dates</h4>
+       <div class="example-box">
+        <div class="example-label">
+         Example
+        </div><strong>Question:</strong> The building was constructed in _______.<br><strong>Recording:</strong> "The castle dates back to 1453."<br><strong>Answer:</strong> <span class="highlight">1453</span>
+       </div>
+      </div>
+      <div class="question-type">
+       <h4>📍 Names &amp; Places</h4>
+       <div class="example-box">
+        <div class="example-label">
+         Example
+        </div><strong>Question:</strong> The festival takes place in _______.<br><strong>Recording:</strong> "Every summer, we hold the event in Brighton."<br><strong>Answer:</strong> <span class="highlight">Brighton</span>
+       </div>
+      </div>
+      <div class="question-type">
+       <h4>🎯 Objects &amp; Things</h4>
+       <div class="example-box">
+        <div class="example-label">
+         Example
+        </div><strong>Question:</strong> Participants should bring a _______ and a notebook.<br><strong>Recording:</strong> "Don't forget to pack a water bottle along with your notebook."<br><strong>Answer:</strong> <span class="highlight">water bottle</span>
+       </div>
+      </div>
+      <div class="question-type">
+       <h4>✨ Adjectives &amp; Descriptions</h4>
+       <div class="example-box">
+        <div class="example-label">
+         Example
+        </div><strong>Question:</strong> The speaker describes the experience as _______.<br><strong>Recording:</strong> "Looking back, I'd say it was absolutely unforgettable."<br><strong>Answer:</strong> <span class="highlight">unforgettable</span>
+       </div>
+      </div>
+     </div>
+    </div>
+    <div class="card">
+     <h2 class="card-title"><span class="icon mistake-icon">⚠️</span> <span id="mistakes-title">Common Mistakes to Avoid</span></h2>
+     <div class="mistake-item"><strong>❌ Writing more than the word limit</strong><br><span class="wrong">"a red bicycle"</span> when answer is <span class="right">"bicycle"</span> (only need 1 word)
+     </div>
+     <div class="mistake-item"><strong>❌ Changing word forms</strong><br>
+       Recording says <span class="right">"surprisingly"</span>; you write <span class="wrong">"surprising"</span>
+     </div>
+     <div class="mistake-item"><strong>❌ Adding extra words</strong><br>
+       Recording says <span class="right">"ten pounds"</span>; you write <span class="wrong">"ten pounds exactly"</span>
+     </div>
+     <div class="mistake-item"><strong>❌ Spelling errors</strong><br><span class="right">"accommodation"</span> not <span class="wrong">"accomodation"</span><br><span class="right">"receive"</span> not <span class="wrong">"recieve"</span>
+     </div>
+     <div class="mistake-item"><strong>❌ Not using capital letters for proper nouns</strong><br><span class="wrong">"london"</span> instead of <span class="right">"London"</span>
+     </div>
+    </div>
+   </div>
+   <div class="tip-box"><strong>💡 Pro Tip:</strong> During the second listening, focus on filling gaps and double-checking your answers. Make sure they make grammatical sense in the sentence!
+   </div>
+   <div class="practice-section">
+    <h2 class="card-title"><span class="icon" style="background: #96ceb4;">🎧</span> Practice Approach</h2>
+    <div class="example-box">
+     <div class="example-label">
+      Sample Task Format
+     </div>
+     <p><strong>You will hear a tour guide talking about a museum. Complete the sentences with 1-3 words.</strong></p>
+     <ol style="line-height: 1.8;">
+      <li>The museum first opened in _______.</li>
+      <li>The building was originally used as a _______.</li>
+      <li>The collection includes over _______ paintings.</li>
+      <li>Visitors particularly enjoy the _______ gallery.</li>
+      <li>The special exhibition focuses on _______ art.</li>
+     </ol>
+     <div style="margin-top: 15px; padding: 15px; background: #f0fff4; border-radius: 8px;"><strong>What to Listen For:</strong><br>
+       Answer 1: A date/year (number) • Answer 2: A building type (noun) • Answer 3: A specific number • Answer 4: An adjective + noun or specific name • Answer 5: A type of art
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+        const defaultConfig = {
+            main_title: "B2 First (FCE) Listening Part 2: Strategy & Tips Guide",
+            subtitle: "Master sentence completion tasks with expert strategies and practical tips",
+            overview_title: "Overview",
+            strategies_title: "Key Strategies", 
+            examples_title: "Question Types & Examples",
+            mistakes_title: "Common Mistakes to Avoid",
+            background_color: "#667eea",
+            surface_color: "#ffffff",
+            text_color: "#2d3748",
+            primary_action: "#4ecdc4",
+            secondary_action: "#45b7d1",
+            font_family: "Segoe UI",
+            font_size: 16
+        };
+
+        async function onConfigChange(config) {
+            const customFont = config.font_family || defaultConfig.font_family;
+            const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+            const baseSize = config.font_size || defaultConfig.font_size;
+            
+            // Update text content
+            document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+            document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+            document.getElementById('overview-title').textContent = config.overview_title || defaultConfig.overview_title;
+            document.getElementById('strategies-title').textContent = config.strategies_title || defaultConfig.strategies_title;
+            document.getElementById('examples-title').textContent = config.examples_title || defaultConfig.examples_title;
+            document.getElementById('mistakes-title').textContent = config.mistakes_title || defaultConfig.mistakes_title;
+            
+            // Apply colors
+            const backgroundColor = config.background_color || defaultConfig.background_color;
+            const surfaceColor = config.surface_color || defaultConfig.surface_color;
+            const textColor = config.text_color || defaultConfig.text_color;
+            const primaryAction = config.primary_action || defaultConfig.primary_action;
+            const secondaryAction = config.secondary_action || defaultConfig.secondary_action;
+            
+            document.body.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, #764ba2 100%)`;
+            document.body.style.color = textColor;
+            
+            // Update surface colors
+            const cards = document.querySelectorAll('.card, .header, .practice-section');
+            cards.forEach(card => {
+                card.style.backgroundColor = surfaceColor;
+            });
+            
+            // Update primary action colors
+            const primaryElements = document.querySelectorAll('.strategy-icon, .card');
+            primaryElements.forEach(el => {
+                if (el.classList.contains('card')) {
+                    el.style.borderLeftColor = primaryAction;
+                }
+            });
+            
+            // Update secondary action colors  
+            const secondaryElements = document.querySelectorAll('.example-icon, .question-type');
+            secondaryElements.forEach(el => {
+                if (el.classList.contains('question-type')) {
+                    el.style.borderColor = secondaryAction;
+                }
+            });
+            
+            // Apply fonts
+            document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+            
+            // Apply font sizes
+            document.querySelector('.main-title').style.fontSize = `${baseSize * 2.5}px`;
+            document.querySelector('.subtitle').style.fontSize = `${baseSize * 1.2}px`;
+            document.querySelectorAll('.card-title').forEach(el => {
+                el.style.fontSize = `${baseSize * 1.5}px`;
+            });
+            document.querySelectorAll('p, li, div').forEach(el => {
+                el.style.fontSize = `${baseSize}px`;
+            });
+        }
+
+        function mapToCapabilities(config) {
+            return {
+                recolorables: [
+                    {
+                        get: () => config.background_color || defaultConfig.background_color,
+                        set: (value) => {
+                            config.background_color = value;
+                            if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.surface_color || defaultConfig.surface_color,
+                        set: (value) => {
+                            config.surface_color = value;
+                            if (window.elementSdk) window.elementSdk.setConfig({ surface_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.text_color || defaultConfig.text_color,
+                        set: (value) => {
+                            config.text_color = value;
+                            if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+                        }
+                    },
+                    {
+                        get: () => config.primary_action || defaultConfig.primary_action,
+                        set: (value) => {
+                            config.primary_action = value;
+                            if (window.elementSdk) window.elementSdk.setConfig({ primary_action: value });
+                        }
+                    },
+                    {
+                        get: () => config.secondary_action || defaultConfig.secondary_action,
+                        set: (value) => {
+                            config.secondary_action = value;
+                            if (window.elementSdk) window.elementSdk.setConfig({ secondary_action: value });
+                        }
+                    }
+                ],
+                borderables: [],
+                fontEditable: {
+                    get: () => config.font_family || defaultConfig.font_family,
+                    set: (value) => {
+                        config.font_family = value;
+                        if (window.elementSdk) window.elementSdk.setConfig({ font_family: value });
+                    }
+                },
+                fontSizeable: {
+                    get: () => config.font_size || defaultConfig.font_size,
+                    set: (value) => {
+                        config.font_size = value;
+                        if (window.elementSdk) window.elementSdk.setConfig({ font_size: value });
+                    }
+                }
+            };
+        }
+
+        function mapToEditPanelValues(config) {
+            return new Map([
+                ["main_title", config.main_title || defaultConfig.main_title],
+                ["subtitle", config.subtitle || defaultConfig.subtitle],
+                ["overview_title", config.overview_title || defaultConfig.overview_title],
+                ["strategies_title", config.strategies_title || defaultConfig.strategies_title],
+                ["examples_title", config.examples_title || defaultConfig.examples_title],
+                ["mistakes_title", config.mistakes_title || defaultConfig.mistakes_title]
+            ]);
+        }
+
+        // Initialize the SDK
+        if (window.elementSdk) {
+            window.elementSdk.init({
+                defaultConfig,
+                onConfigChange,
+                mapToCapabilities,
+                mapToEditPanelValues
+            });
+        }
+    </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'994c160b9739e116',t:'MTc2MTUwNDA2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
